@@ -1,0 +1,28 @@
+FONTI DELLE PERSONE (conduttore.glb, pubblico.glb)
+
+Corpo, volto, scheletro, pesi, occhi, pelle, capelli corti e a caschetto, completi e tailleur del pubblico
+  MakeHuman 1.2.0 e MPFB 2, raccolta di base. Autori: MakeHuman team e comunita'. Licenza: CC0 1.0
+  https://static.makehumancommunity.org   -   https://download.tuxfamily.org/makehuman/
+
+Capi della comunita' di MakeHuman, rielaborati (taglie, tagli, colori, parti nuove)
+  "M Suit 01", autore Mindfront, CC BY 4.0: cartamodello di frac e calzoni del conduttore
+    https://files.makehumancommunity.org/sites/default/files/clothes/1422/1205150525/m_suit_01.mhclo
+  "Shoes Oxford male", autore Mindfront, CC BY 4.0: scarpe del conduttore
+    https://files.makehumancommunity.org/sites/default/files/clothes/1422/1278566577/shoes_oxford_male.mhclo
+  "Hand Gloves", autore MargaretToigo, CC0: guanti del conduttore
+    https://files.makehumancommunity.org/sites/default/files/clothes/1968/1057981328/gloves_hand.mhclo
+  "Evening gown", autore punkduck, CC BY 3.0: abito lungo, pubblico
+    https://files.makehumancommunity.org/sites/default/files/clothes/1665/1109998105/eveninggown.mhclo
+  "black cocktail dress", autore punkduck, CC BY 3.0: abito corto, pubblico
+    https://files.makehumancommunity.org/sites/default/files/clothes/1665/1608942533/cocktaildress.mhclo
+  "Elvs 50s updo1", autore Elvaerwyn, CC BY: acconciatura, pubblico
+    https://files.makehumancommunity.org/sites/default/files/clothes/2512/945977553/elv_50supdo1.mhclo
+  "Messy Bun", autore Umongus, CC0: acconciatura, pubblico
+    https://files.makehumancommunity.org/sites/default/files/clothes/6969/1954641260/Messy_Bun.mhclo
+
+Movimenti
+  Passo: gambe e busto da "walk-formal" di Mesh2Motion, CC0, https://mesh2motion.org (piedi, braccia e bastone rifatti)
+  Attesa, gesti e inchino: fatti per questo sito (lavori/persone_moti.py)
+
+Fatti da zero per questo sito sulle misure del corpo (lavori/persone_*.py)
+  maschera con filetti d'oro e craquelure, cilindro, colletto, papillon, gilet, fazzoletto, revers, code del frac, bottoni, benda, bastone
