@@ -16,7 +16,7 @@ SENZA OBBLIGHI (CC0 1.0, dedicati al pubblico dominio dai loro autori, https://c
     Note singole registrate  ->  rullo, rullo_fine, scorre_fine, scelta, vinto, perso, tema, tensione
     Le musiche (tema, tensione, vinto, perso, scelta) sono scritte per questa pagina ed eseguite con quei campioni.
 
-  Clip dalla raccolta FSD50K (https://zenodo.org/records/4060432), che riporta la licenza di ogni clip di freesound.org; qui ci sono solo clip CC0:
+  Clip dalla raccolta FSD50K, di Eduardo Fonseca, Xavier Favory, Jordi Pons, Frederic Font e Xavier Serra (https://doi.org/10.5281/zenodo.4060432, licenza della raccolta CC BY 4.0), che riporta la licenza di ogni clip di freesound.org; qui ci sono solo clip CC0:
     "Any_Word2_ses2.wav", di freesound, https://freesound.org/s/25274/  ->  sorpresa, delusione
     "103_a_t2.wav", di freesound, https://freesound.org/s/50295/  ->  delusione
     "Orchester stimmen.mp3", di Ohrwurm, https://freesound.org/s/64385/  ->  accordatura
