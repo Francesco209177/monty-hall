@@ -168,26 +168,32 @@ export function creaAtti({ TE, AT, SU, RE }) {
   $('#sim1').onclick = () => gioca(1000); $('#sim2').onclick = () => gioca(100000);
   $$('#simN button').forEach(b => { b.onclick = () => { $$('#simN button').forEach(x => x.setAttribute('aria-pressed', x === b)); cancelAnimationFrame(animS); NK = [+b.dataset.n, +b.dataset.k]; S = vuota(); gioca(1000); }; });
 
-  /* ================= albero ================= */
-  const RAMI = [{ p: '1/3', t: 'auto in 1', f: [{ a: 2, p: '1/2', r: '1/6', w: 0 }, { a: 3, p: '1/2', r: '1/6', w: 0 }] }, { p: '1/3', t: 'auto in 2', f: [{ a: 3, p: '1', r: '1/3', w: 1 }] }, { p: '1/3', t: 'auto in 3', f: [{ a: 2, p: '1', r: '1/3', w: 1 }] }];
+  /* ================= albero completo: dove sta l'auto, quale porta scegli, quale apre il conduttore ================= */
   function disegnaAlbero() {
     const s = $('#albS'), W = s.clientWidth, H = s.clientHeight; if (!W || !H) return;
-    const st = W < 860, x = st ? [12, W * .2 + 12, W * .53 + 8, W * .69 + 8] : [W * .07, W * .33, W * .61, W * .77], wt = st ? 72 : Math.min(118, W * .10);
-    let j = 0, linee = '', testi = `<circle cx="${x[0]}" cy="${H / 2}" r="7" fill="#f4e9dc"/>`;
-    /* un ramo con la sua probabilita' a meta' strada; se il ramo e' troppo corto la scrive sopra */
+    const st = W < 760, riga = H / 12, c = parseFloat(getComputedStyle(s).fontSize), k = c * .35, tre = [1, 2, 3];
+    /* colonne: inizio, auto, scelta, conduttore, probabilita', esito; lar = quanto e' largo il testo di una colonna */
+    const x = (st ? [.02, .13, .345, .58, .735, .88] : [.02, .16, .385, .615, .775, .865]).map(v => v * W), lar = st ? c * 3.35 : c * 4.6;
+    let n = 0, linee = '', aloni = '', testi = `<circle cx="${x[0]}" cy="${H / 2}" r="${c * .38}" fill="#f4e9dc"/>`;
+    const scrivi = (x, y, t, cl = '') => { testi += `<text${cl && ` class="${cl}"`} x="${x}" y="${y + k}">${t}</text>`; };
+    /* un ramo con la sua probabilita' a meta' strada; se il ramo e' corto e dritto la scrive sopra */
     const ramo = (xa, ya, xb, yb, p) => {
-      const m = (xa + xb) / 2; linee += `<path d="M${xa} ${ya}C${m} ${ya} ${m} ${yb} ${xb} ${yb}"/>`;
-      testi += `<text class="p" text-anchor="middle" x="${m}" y="${(ya + yb) / 2 + (ya === yb && xb - xa < 60 ? -12 : 6)}">${p}</text>`;
+      const m = (xa + xb) / 2, y = (ya + yb) / 2 + (ya === yb && xb - xa < 60 ? -c * .3 : k), t = `x="${m}" y="${y}" text-anchor="middle">${p}</text>`;
+      linee += `<path d="M${xa} ${ya}C${m} ${ya} ${m} ${yb} ${xb} ${yb}"/>`; aloni += `<text class="alone" ${t}`; testi += `<text class="p" ${t}`;
     };
-    RAMI.forEach(r => {
-      const ys = r.f.map(() => (j++ + .5) * H / 4), cy = ys.reduce((a, b) => a + b) / ys.length;
-      ramo(x[0], H / 2, x[1] - (st ? 6 : 14), cy, r.p); testi += `<text x="${x[1]}" y="${cy + 6}">${r.t}</text>`;
-      r.f.forEach((f, k) => {
-        const y = ys[k]; ramo(x[1] + wt, cy, x[2] - (st ? 8 : 12), y, f.p);
-        testi += `<text x="${x[2]}" y="${y + 6}">apre ${f.a}</text><text class="p" x="${x[3]}" y="${y + 6}">${f.r}</text><circle cx="${x[3] + (st ? 38 : 66)}" cy="${y}" r="7" fill="var(--${f.w ? 'cambia' : 'resta'})"/><text x="${x[3] + (st ? 50 : 84)}" y="${y + 6}">${st ? '' : 'vinci se '}${f.w ? 'cambi' : 'resti'}</text>`;
+    const aria = c * .45;
+    tre.forEach((auto, i) => {
+      const yA = (i * 4 + 2) * riga; ramo(x[0], H / 2, x[1] - aria, yA, '1/3'); scrivi(x[1], yA, `${st ? 'auto' : 'auto in'} ${auto}`);
+      tre.forEach(scelta => {
+        const apre = tre.filter(p => p !== auto && p !== scelta), resti = scelta === auto, yS = (n + apre.length / 2) * riga;
+        ramo(x[1] + lar, yA, x[2] - aria, yS, '1/3'); scrivi(x[2], yS, `scegli ${scelta}`);
+        apre.forEach(a => {
+          const y = (n++ + .5) * riga; ramo(x[2] + lar + (st ? c * .55 : 0), yS, x[3] - aria, y, resti ? '1/2' : '1'); scrivi(x[3], y, `apre ${a}`); scrivi(x[4], y, resti ? '1/18' : '1/9', 'p');
+          testi += `<circle cx="${x[5] - c * .8}" cy="${y}" r="${c * .36}" fill="var(--${resti ? 'resta' : 'cambia'})"/>`; scrivi(x[5], y, `${st ? '' : 'vinci se '}${resti ? 'resti' : 'cambi'}`);
+        });
       });
     });
-    s.innerHTML = linee + testi;
+    s.innerHTML = `${linee}<g stroke-width="${c * (st ? .4 : .7)}">${aloni}</g>${testi}`;
   }
 
   /* ================= la parte matematica e' scritta in index.html: qui si impaginano le frazioni e si disegnano le cento porte ================= */

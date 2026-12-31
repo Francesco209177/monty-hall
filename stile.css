@@ -54,8 +54,8 @@ p,figure{margin:0}button{font:inherit;color:inherit}[hidden]{display:none!import
 .graf{height:clamp(240px,44vh,420px)}.graf svg,.alb svg{width:100%;height:100%;display:block}
 .graf text{font:500 16px Figtree,system-ui,sans-serif;fill:var(--soft)}.graf .nome{fill:var(--ink);font-weight:800;font-size:17px}
 
-.alb{height:clamp(300px,46vh,460px)}
-.alb text{font:800 clamp(15px,1.35vw,21px) Figtree,system-ui,sans-serif;fill:var(--ink)}.alb .p{fill:var(--oro);paint-order:stroke;stroke:var(--fondo);stroke-width:12px;stroke-linejoin:round}.alb path{fill:none;stroke:#8a6a3c;stroke-width:3;stroke-linecap:round}
+.alb{height:clamp(430px,66vh,640px)}
+.alb svg{font:800 clamp(13px,1.25vw,20px) Figtree,system-ui,sans-serif}.alb text{fill:var(--ink)}.alb .p{fill:var(--oro)}.alb .alone{fill:none;stroke:var(--fondo);stroke-linejoin:round}.alb path{fill:none;stroke:#8a6a3c;stroke-width:2.5;stroke-linecap:round}
 #spiega .formula{color:var(--ink);font-weight:800;font-size:clamp(18px,2vw,30px);max-width:none}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.14;margin:0 .16em;white-space:nowrap}.fr i{font-style:normal;padding:0 .25em}.fr i+i{border-top:2px solid currentColor}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--riga);font-variant-numeric:tabular-nums}th{color:var(--soft);font-weight:500;font-size:.88em}td{font-weight:800}

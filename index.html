@@ -38,10 +38,10 @@
 
 <article id="albero">
   <h3>1. L'albero</h3>
-  <p>Hai scelto la porta 1. L'auto può essere dietro ognuna delle tre, con probabilità 1/3. Il conduttore sa dov'è e apre sempre una capra: se l'auto è dietro la tua apre a caso una delle altre due, altrimenti può aprirne una sola.</p>
-  <div class="alb"><svg id="albS" role="img" aria-label="Albero delle probabilità. Auto in 1, un terzo: apre 2 o 3 con un mezzo ciascuna, un sesto e un sesto, vinci se resti. Auto in 2, un terzo: apre 3, un terzo, vinci se cambi. Auto in 3, un terzo: apre 2, un terzo, vinci se cambi."></svg></div>
-  <p>Lungo un ramo le probabilità si moltiplicano, rami diversi si sommano.</p>
-  <p class="formula">P(vinci se resti) = <span class="fr">1/6</span> + <span class="fr">1/6</span> = <span class="fr">1/3</span></p>
+  <p>L'auto può essere dietro ognuna delle tre porte e tu puoi scegliere una porta qualsiasi: ogni volta 1/3. Il conduttore sa dov'è l'auto e apre sempre una capra: se hai scelto la porta giusta ne apre a caso una delle altre due, altrimenti può aprirne una sola.</p>
+  <div class="alb"><svg id="albS" role="img" aria-label="Albero di tutte le possibilità: dove sta l'auto, quale porta scegli, quale porta apre il conduttore. Dodici rami. Se scegli la porta con l'auto il conduttore ne apre una delle altre due con un mezzo: sei rami da un diciottesimo, vinci se resti. Se scegli una capra può aprire una porta sola: sei rami da un nono, vinci se cambi."></svg></div>
+  <p>I 12 rami sono tutto lo spazio campionario. Lungo un ramo le probabilità si moltiplicano, rami diversi si sommano.</p>
+  <p class="formula">P(vinci se resti) = 6 · <span class="fr">1/18</span> = <span class="fr">1/3</span></p>
 </article>
 
 <article id="modi">
@@ -49,14 +49,14 @@
   <div class="due">
     <div>
       <h4>Con l'albero</h4>
-      <p>Vinci negli altri due rami.</p>
-      <p class="formula">P(vinci se cambi) = <span class="fr">1/3</span> + <span class="fr">1/3</span> = <span class="fr">2/3</span></p>
+      <p>Vinci negli altri sei rami.</p>
+      <p class="formula">P(vinci se cambi) = 6 · <span class="fr">1/9</span> = <span class="fr">2/3</span></p>
     </div>
     <div>
       <h4>Con la probabilità condizionata</h4>
-      <p>A: l'auto è dietro la 2.<br>B: il conduttore apre la 3.</p>
-      <p class="formula">P(A|B) = <span class="fr">P(A∩B)/P(B)</span> = <span class="fr">1∕3/1∕6 + 1∕3</span> = <span class="fr">2/3</span></p>
-      <p>Se apre la 2 il conto è uguale.</p>
+      <p>A: l'auto è dietro la 2.<br>B: hai scelto la 1 e il conduttore ha aperto la 3.</p>
+      <p class="formula">P(A|B) = <span class="fr">P(A∩B)/P(B)</span> = <span class="fr">1∕9/1∕18 + 1∕9</span> = <span class="fr">2/3</span></p>
+      <p>Con le altre porte il conto è uguale.</p>
     </div>
   </div>
 </article>
@@ -78,7 +78,7 @@
 
 <article id="caso">
   <h3>4. E se il conduttore aprisse a caso?</h3>
-  <p>Adesso non sa dov'è l'auto e apre a caso la 2 o la 3. Sono sei casi, ognuno con probabilità <span class="nb">1/3 · 1/2 = 1/6</span>.</p>
+  <p>Hai scelto la 1. Adesso il conduttore non sa dov'è l'auto e apre a caso la 2 o la 3: sei casi, ognuno con probabilità <span class="nb">1/3 · 1/2 = 1/6</span>.</p>
   <div class="sei">
     <div class="r"><span>auto in 1</span><span>apre 2</span><b>vinci se resti</b></div>
     <div class="r"><span>auto in 1</span><span>apre 3</span><b>vinci se resti</b></div>
